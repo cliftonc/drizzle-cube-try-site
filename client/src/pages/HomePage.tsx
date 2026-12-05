@@ -647,6 +647,61 @@ app.route('/', cubeApp) // Done!`}</CodeBlock>
       {/* Drizby callout removed from here -- moved up after explore strip */}
 
       {/* ================================================================
+          APACHE OSSIE -- import / export
+          ================================================================ */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+        <div className="mb-6">
+          <div className="flex items-center gap-3 mb-3">
+            <a href="https://ossie.apache.org" target="_blank" rel="noopener noreferrer" aria-label="Apache Ossie"
+              className="shrink-0 w-12 h-12 rounded-xl bg-white border border-dc-border flex items-center justify-center hover:border-dc-primary transition-colors">
+              <img src="/ossie-logo-mark.svg" alt="Apache Ossie logo" className="w-8 h-auto" />
+            </a>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-dc-text">
+              Import and export with <a href="https://ossie.apache.org" target="_blank" rel="noopener noreferrer" className="hover:text-dc-primary transition-colors">Apache Ossie</a>.
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-8 text-sm text-dc-text-muted leading-relaxed">
+            <p>
+              <a href="https://ossie.apache.org" target="_blank" rel="noopener noreferrer" className="text-dc-primary hover:underline">Apache Ossie</a> is
+              an open, vendor-neutral format for semantic models, and{' '}
+              <a href="https://github.com/apache/ossie-converters" target="_blank" rel="noopener noreferrer" className="text-dc-primary hover:underline">ossie-converters</a>{' '}
+              translates it to and from Cube, dbt, Snowflake, Databricks, Tableau and more.
+            </p>
+            <p>
+              Export your cubes to share them with those tools, or import a model from them as Drizzle
+              schema and cube files. Both run offline, with no database connection.
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-dc-surface rounded-xl border border-dc-border p-4 sm:p-6" style={{ boxShadow: '0 4px 24px -4px rgba(0,0,0,0.06)' }}>
+          <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-8">
+            <CodeBlock n="1" title="Export your cubes to Ossie" lang="bash">{`npx drizzle-cube ossie export \\
+  --cubes ./src/cubes/index.ts \\
+  --engine postgres \\
+  --name my_model \\
+  -o my_model.ossie.yaml
+
+# or in code:
+# import { exportOssieModel } from 'drizzle-cube/server'`}</CodeBlock>
+            <CodeBlock n="2" title="Import an Ossie model as TypeScript" lang="bash">{`npx drizzle-cube ossie import \\
+  -i model.ossie.yaml \\
+  --dialect postgres \\
+  --out ./src/cubes/generated \\
+  --security-column organisation_id \\
+  --security-context organisationId
+
+# writes schema.ts, cubes/*.ts and index.ts`}</CodeBlock>
+          </div>
+          <p className="mt-5 text-xs text-dc-text-muted">
+            Tenant filters travel with the model, so a round trip through Ossie comes back unchanged. See{' '}
+            <a href="https://github.com/cliftonc/drizzle-cube/blob/main/docs/ossie.md" target="_blank" rel="noopener noreferrer" className="text-dc-primary hover:underline">the Ossie guide</a>{' '}
+            for the mapping and its limits.
+          </p>
+        </div>
+      </section>
+
+      {/* ================================================================
           PLATFORMS
           ================================================================ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
